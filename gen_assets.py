@@ -41,7 +41,10 @@ def vehicle(name, rear, front, body):
 
 # ---- shorty: boxy short-wheelbase 4x4 ----
 vehicle("shorty", 122, 290, "".join([
-    f'<circle cx="56" cy="106" r="25" {TY}/><circle cx="56" cy="106" r="11" {RIM}/>',
+    # spare on the back door, seen edge-on (tread facing us), not as a disc
+    f'<rect x="58" y="100" width="8" height="12" rx="2" {TR}/><rect x="42" y="80" width="19" height="52" rx="7" {TY}/>'
+    + "".join(f'<rect x="39.5" y="{y}" width="5" height="5" rx="1.5" {TY}/>' for y in range(86, 126, 8))
+    + "".join(f'<rect x="45" y="{y}" width="13" height="2" rx="1" {RIM} opacity=".28"/>' for y in range(87, 127, 8)) ,
     f'<rect x="76" y="42" width="152" height="6" rx="3" {TR}/><rect x="88" y="46" width="5" height="8" {TR}/><rect x="208" y="46" width="5" height="8" {TR}/>',
     f'<rect x="94" y="20" width="24" height="22" rx="3" {AC}/><rect x="102" y="15" width="9" height="6" rx="1.5" {TR}/>',
     f'<rect x="128" y="27" width="76" height="15" rx="7.5" {PD}/><rect x="146" y="27" width="4" height="15" {TR}/><rect x="182" y="27" width="4" height="15" {TR}/>',
