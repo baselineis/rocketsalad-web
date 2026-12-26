@@ -353,7 +353,7 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
   <div class="name-in">
     <div>
       <h2>It's called Impassable</h2>
-      <p>For a long while it was just "Untitled Ruts Project". Now it's Impassable, which is what the ground would like you to believe. The signpost kept a few names that didn't make it.</p>
+      <p>Impassable is what the ground would like you to believe. Proving it wrong is the game. The signpost kept a few names that didn't make it.</p>
       <button class="btn big" type="button" id="nameGo">Show a name we didn't pick</button>
       <p class="fine">The rejects are jokes. No platforms, prices or dates yet. Just mud.</p>
     </div>
@@ -691,7 +691,7 @@ var rt;window.addEventListener('resize',function(){
   if(window.innerWidth===lastW&&Math.abs(window.innerHeight-lastH)<140)return;
   clearTimeout(rt);rt=setTimeout(buildAll,180);
 });
-var NAMES=['Impassable','Untitled Ruts Project','Mud: Working Title','Project Ground Wins','Sir Stuckalot','Nameless 4x4 Thing','Low Range Simulator','Winch Me Luck','Diff Lock Holiday','Rut Roh','Ford Every Stream','Airing Down: The Game','The Ground Wins Again'],nameI=0;
+var NAMES=['Impassable','Mud: Working Title','Project Ground Wins','Sir Stuckalot','Nameless 4x4 Thing','Low Range Simulator','Winch Me Luck','Diff Lock Holiday','Rut Roh','Ford Every Stream','Airing Down: The Game','The Ground Wins Again'],nameI=0;
 document.getElementById('nameGo').addEventListener('click',function(){var t=document.getElementById('signTxt');nameI=(nameI+1)%NAMES.length;t.textContent=NAMES[nameI];if(!RM&&t.animate)t.animate([{transform:'rotate(-4deg) scale(.6)',opacity:0},{transform:'rotate(-4deg) scale(1.08)',opacity:1},{transform:'rotate(-4deg) scale(1)'}],{duration:320,easing:'ease-out'});});
 document.getElementById('toyGo').addEventListener('click',function(){if(toy.done&&!toy.busy){toy.done=false;toy.x=150;toy.cloth.setAttribute('fill','#f26b4e');poseToy();}runToy();});
 document.querySelector('#toyForm [name=psi]').addEventListener('input',function(e){document.getElementById('psiOut').textContent=e.target.value+' psi';});
