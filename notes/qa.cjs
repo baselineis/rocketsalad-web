@@ -36,7 +36,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const box = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); }, sel);
     for (const [sid, top, hh] of offs) {
       if (sid === 'top') {
-        await cap(`${prefix}-hero`, 0, '.hero h1,.hero .sub,.hero .eyebrow', '.hero-copy,.nav');
+        await cap(`${prefix}-hero`, 0, '.hero h1,.hero .tag,.hero .sub,.hero .eyebrow', '.hero-copy,.nav');
         console.log(prefix, 'hero copy', await box('#heroCopy'), 'veh', await box('.hero .veh'), 'sticker', await box('.sticker'), 'sun', await box('.sun'));
       } else if (SCENES.includes(sid)) {
         for (const fr of [0.12, 0.5, 0.88]) {

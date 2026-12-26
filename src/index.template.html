@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rocket Salad — an off-road 4x4 game where the ground is the opponent</title>
-<meta name="description" content="An upcoming off-road 4x4 game from Rocket Salad. Sand, snow, mud, loose stone and water crossings, each simulated physically. It has no name yet.">
-<meta property="og:title" content="The ground is the opponent.">
-<meta property="og:description" content="An upcoming off-road 4x4 game from Rocket Salad. Sand, snow, mud, loose stone and water, each simulated physically. Name pending.">
+<title>Impassable — an off-road 4x4 game by Rocket Salad</title>
+<meta name="description" content="Impassable is an upcoming off-road 4x4 game from Rocket Salad. Sand, snow, mud, loose stone and water crossings, each simulated physically.">
+<meta property="og:title" content="Impassable: the ground is the opponent.">
+<meta property="og:description" content="An upcoming off-road 4x4 game from Rocket Salad. Sand, snow, mud, loose stone and water, each simulated physically.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rocketsalad.net/">
 <meta property="og:image" content="https://rocketsalad.net/og.png">
@@ -60,8 +60,9 @@ a{color:inherit}
 .hero-copy{position:absolute;left:var(--gut);right:var(--gut);top:clamp(5rem,12vh,8rem);max-width:74rem;will-change:transform}
 .eyebrow{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.1rem;color:var(--pop)}
 .eyebrow span+span::before{content:"/";margin-right:.9rem;opacity:.5}
-.hero h1{font-size:clamp(2.6rem,min(6.6vw,11.5vh),7rem);text-shadow:0 .06em 0 rgba(26,18,36,.28)}
-.hero h1 em{font-style:normal;color:var(--pop)}
+.hero h1{font-size:clamp(2.6rem,min(7.4vw,13vh),7.6rem);text-transform:uppercase;letter-spacing:.01em;text-shadow:0 .06em 0 rgba(26,18,36,.28)}
+.hero .tag{font-family:var(--display);font-size:clamp(1.25rem,min(2.5vw,4.4vh),2.3rem);line-height:1.05;margin:.7rem 0 0;text-shadow:0 .06em 0 rgba(26,18,36,.28)}
+.hero .tag em{font-style:normal;color:var(--pop)}
 .hero .sub{margin-top:1.3rem;max-width:33rem;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:600;text-shadow:0 1px 12px rgba(26,18,36,.45)}
 .sticker{display:inline-block;margin-top:1.5rem;padding:.5rem 1rem .55rem;background:var(--paper);color:var(--ink);font-family:var(--hand);font-size:1.35rem;line-height:1.1;transform:rotate(-3deg);border-radius:4px;box-shadow:0 4px 0 rgba(26,18,36,.3)}
 .sticker s{opacity:.45}
@@ -175,6 +176,7 @@ footer .brand{box-shadow:none;padding-left:0;background:none;font-size:1.1rem}
 footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
 
 @media (max-width:700px){
+  .hero h1{font-size:min(11.6vw,13vh)}
   .sun{left:56%!important;top:60%!important}
   .terrain{height:230vh}
   .copy,.copy.r{left:var(--gut);right:var(--gut);width:auto;top:4.6rem}
@@ -203,10 +205,11 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
 <section class="hero" id="top">
   <div class="hero-art" id="heroArt" aria-hidden="true"></div>
   <div class="hero-copy" id="heroCopy">
-    <div class="eyebrow"><span>Rocket Salad</span><span>An off-road 4x4 game</span><span>In development</span></div>
-    <h1>The ground is the <em>opponent.</em></h1>
+    <div class="eyebrow"><span>A Rocket Salad game</span><span>Off-road 4x4</span><span>In development</span></div>
+    <h1>Impassable</h1>
+    <p class="tag">The ground is the <em>opponent.</em></p>
     <p class="sub">An off-road 4x4 game where every surface is simulated physically, so reading the ground matters more than reading the map.</p>
-    <span class="sticker">Working title: <s>Untitled Ruts Project</s> &nbsp;(name pending)</span>
+    <span class="sticker">Formerly: <s>Untitled Ruts Project</s> &nbsp;(it has a name now)</span>
   </div>
   <a class="scrollcue" href="#about">Scroll to drive<i></i></a>
 </section>
@@ -349,12 +352,12 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
 <section class="name" id="name">
   <div class="name-in">
     <div>
-      <h2>This game needs a name</h2>
-      <p>Sand, mud, snow and stone all have names. The game doesn't, and "Untitled Ruts Project" is wearing thin. Until we settle it, the signpost is taking guesses.</p>
-      <button class="btn big" type="button" id="nameGo">Try another name</button>
-      <p class="fine">None of these are real. No platforms, prices or dates yet either. Just mud.</p>
+      <h2>It's called Impassable</h2>
+      <p>For a long while it was just "Untitled Ruts Project". Now it's Impassable, which is what the ground would like you to believe. The signpost kept a few names that didn't make it.</p>
+      <button class="btn big" type="button" id="nameGo">Show a name we didn't pick</button>
+      <p class="fine">The rejects are jokes. No platforms, prices or dates yet. Just mud.</p>
     </div>
-    <div class="sign" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#sym-signpost"/></svg><span class="sign-txt" id="signTxt">Untitled Ruts Project</span></div>
+    <div class="sign" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#sym-signpost"/></svg><span class="sign-txt" id="signTxt">Impassable</span></div>
   </div>
   <div class="name-ground"></div>
 </section>
@@ -366,7 +369,7 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
     Rocket Salad
   </a>
   <span class="signoff">We'll get out eventually.</span>
-  <span>&copy; 2026 Rocket Salad</span>
+  <span>Impassable &copy; 2026 Rocket Salad</span>
 </footer>
 
 <script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(e.message+' @'+e.lineno);});</script>
@@ -688,7 +691,7 @@ var rt;window.addEventListener('resize',function(){
   if(window.innerWidth===lastW&&Math.abs(window.innerHeight-lastH)<140)return;
   clearTimeout(rt);rt=setTimeout(buildAll,180);
 });
-var NAMES=['Untitled Ruts Project','Mud: Working Title','Project Ground Wins','Sir Stuckalot','Nameless 4x4 Thing','Low Range Simulator','Winch Me Luck','Diff Lock Holiday','Rut Roh','Ford Every Stream','Airing Down: The Game','The Ground Wins Again'],nameI=0;
+var NAMES=['Impassable','Untitled Ruts Project','Mud: Working Title','Project Ground Wins','Sir Stuckalot','Nameless 4x4 Thing','Low Range Simulator','Winch Me Luck','Diff Lock Holiday','Rut Roh','Ford Every Stream','Airing Down: The Game','The Ground Wins Again'],nameI=0;
 document.getElementById('nameGo').addEventListener('click',function(){var t=document.getElementById('signTxt');nameI=(nameI+1)%NAMES.length;t.textContent=NAMES[nameI];if(!RM&&t.animate)t.animate([{transform:'rotate(-4deg) scale(.6)',opacity:0},{transform:'rotate(-4deg) scale(1.08)',opacity:1},{transform:'rotate(-4deg) scale(1)'}],{duration:320,easing:'ease-out'});});
 document.getElementById('toyGo').addEventListener('click',function(){if(toy.done&&!toy.busy){toy.done=false;toy.x=150;toy.cloth.setAttribute('fill','#f26b4e');poseToy();}runToy();});
 document.querySelector('#toyForm [name=psi]').addEventListener('input',function(e){document.getElementById('psiOut').textContent=e.target.value+' psi';});

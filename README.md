@@ -1,6 +1,6 @@
 # rocketsalad.net
 
-One-page teaser for Rocket Salad's unnamed off-road 4x4 game. Live at https://rocketsalad.net.
+One-page teaser for Impassable, the off-road 4x4 game by the studio Rocket Salad. Live at https://rocketsalad.net.
 
 ## Layout
 
