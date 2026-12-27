@@ -173,6 +173,19 @@ a{color:inherit}
 .sign.tp .sign-txt{font-family:var(--body);text-transform:none;letter-spacing:0;line-height:1.08}
 .sign.tp.caps .sign-txt{text-transform:uppercase}
 .name .where{font-family:var(--hand);font-size:1.3rem;font-weight:400;margin-top:1rem;min-height:1.5em;color:var(--pop)}
+.news{background:#1a1224;padding:clamp(2.5rem,7vh,5rem) var(--gut) clamp(3rem,8vh,5.5rem)}
+.news-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:center;max-width:74rem}
+.news h2{font-size:clamp(2rem,4.6vw,3.8rem)}
+.news h2 em{font-style:normal;color:var(--pop)}
+.news p{margin:1rem 0 0;font-size:1.15rem;font-weight:600;max-width:30rem}
+.news form{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(1.2rem,3vw,2rem);box-shadow:0 8px 0 rgba(0,0,0,.35);transform:rotate(1deg);display:grid;gap:1rem}
+.news label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35rem}
+.news label i{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;opacity:.6}
+.news input[type=text],.news input[type=email]{width:100%;min-height:48px;padding:.6rem .9rem;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:600 1.05rem var(--body)}
+.news input:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:12px}
+.news .btn{justify-self:start;margin-top:.2rem}
+.news .fine{margin:0;font-size:.85rem;font-weight:400;opacity:.7;max-width:none}
+@media (max-width:760px){.news-in{grid-template-columns:1fr}.news form{transform:none}}
 .name-ground{height:70px;margin:0 calc(-1*var(--gut));background:#1a1224;border-radius:60% 40% 0 0/40px 30px 0 0}
 @media (max-width:760px){.name-in{grid-template-columns:1fr}.sign{width:240px}}
 
@@ -203,7 +216,7 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
     Rocket Salad
   </a>
   <span class="odo" aria-hidden="true">Trip <b id="odo">0.0</b> km</span>
-  <a class="btn" href="#rig">Try the hill</a>
+  <a class="btn" href="#news">Get news</a>
 </header>
 
 <main>
@@ -361,11 +374,29 @@ footer .signoff{font-family:var(--hand);font-size:1.35rem;color:var(--paper)}
       <p>In Iceland that one word goes up when a road stops being a road. Other countries need more words to say it. These are all real signs, drawn roughly the way they look at the roadside.</p>
       <button class="btn big" type="button" id="nameGo">Read the next sign</button>
       <p class="where" id="signWhere" aria-live="polite">Iceland, where the road gives up</p>
-      <p class="fine">No platforms, prices or dates yet. Just mud.</p>
+      <p class="fine">No platforms, prices or dates yet. <a href="#news" style="color:inherit">Get told when there are.</a></p>
     </div>
     <div class="sign" id="sign" aria-hidden="true"></div>
   </div>
   <div class="name-ground"></div>
+</section>
+
+<section class="news" id="news">
+  <div class="news-in">
+    <div>
+      <h2>Get told when it <em>moves.</em></h2>
+      <p>Leave an email and Rocket Salad will write when there is news about Impassable. No platforms, prices or dates yet, so this is how you hear first.</p>
+    </div>
+    <form action="https://sendy.baseline.is/subscribe" method="POST" accept-charset="utf-8">
+      <div><label for="nl-name">Name <i>(optional)</i></label><input type="text" name="name" id="nl-name" autocomplete="name"></div>
+      <div><label for="nl-email">Email</label><input type="email" name="email" id="nl-email" autocomplete="email" required></div>
+      <div style="display:none" aria-hidden="true"><label for="hp">HP</label><input type="text" name="hp" id="hp" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="list" value="PWCeFV892KIgxcZ1hVES3vsw">
+      <input type="hidden" name="subform" value="yes">
+      <button class="btn big" type="submit" name="submit">Keep me posted</button>
+      <p class="fine">Only used for news about the game. Unsubscribe whenever you like.</p>
+    </form>
+  </div>
 </section>
 </main>
 
