@@ -668,14 +668,51 @@ function buildToy(){
   toy.g=sv('g',{},svg);
   var v=makeVehicle('pickup',{paint:'#ffd166','paint-dark':'#d9a437'});toy.v=v;
   v.svg.setAttribute('width',160);v.svg.setAttribute('height',88);toy.g.appendChild(v.svg);
-  sv('path',{d:pathFrom(function(x){return h(x)+5;},1000,380,6),fill:'#6b4b32'},svg);
+  toy.mud=sv('path',{d:'',fill:'#6b4b32'},svg);
+  toy.shade=sv('path',{d:'',fill:'none',stroke:'#4a3222','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'},svg);
   sv('path',{d:pathFrom(function(x){return h(x)+34+8*Math.sin(x/60);},1000,380,10),fill:'#553a26'},svg);
-  toy.x=150;toy.spin=0;poseToy();
+  toy.fx=sv('g',{fill:'#553a26'},svg);toy.parts=[];toy.rut=[];for(x=0;x<=250;x++)toy.rut.push(0);
+  toy.x=150;toy.spin=0;toy.shake=0;toy.bob=0;poseToy();drawMud();
 }
+/* the mud is a height field: wheels dig ruts into it, push a berm up behind them and throw the rest in the air */
+function rutAt(x){var i=clamp(x/4,0,250),a=Math.floor(i),b=Math.min(250,a+1);return toy.rut[a]+(toy.rut[b]-toy.rut[a])*(i-a);}
+function drawMud(){
+  var d='M0 380',sh='',on=false,x,r,y;
+  for(x=0;x<=1000;x+=4){r=toy.rut[x/4];y=(toy.h(x)+5+r).toFixed(1);d+='L'+x+' '+y;
+    if(r>.8){sh+=(on?'L':'M')+x+' '+y;on=true;}else on=false;}
+  toy.mud.setAttribute('d',d+'L1000 380Z');toy.shade.setAttribute('d',sh);
+}
+function dig(x,slip,f){
+  var c=Math.round(x/4),cap=5+slip*11,k,i,w;
+  for(k=-3;k<=3;k++){i=c+k;if(i<0||i>250)continue;w=1-Math.abs(k)/4;if(toy.rut[i]<cap)toy.rut[i]=Math.min(cap,toy.rut[i]+(.3+slip*.85)*w*f);}
+  for(k=5;k<=7;k++){i=c-k;if(i>=0)toy.rut[i]=Math.max(-3.5,toy.rut[i]-(.06+slip*.22)*f);}
+}
+function fling(x,y,slip,f){
+  var n=slip*1.6*f,r;
+  while(n>0&&toy.parts.length<80){if(n<1&&Math.random()>n)break;n--;
+    r=1.4+Math.random()*2.8;
+    toy.parts.push({e:sv('circle',{r:r.toFixed(1)},toy.fx),x:x-6,y:y+2,vx:-(1+Math.random()*4.6)*slip-.4,vy:-(1.4+Math.random()*5.2)*slip});}
+}
+function stepParts(f){
+  for(var i=toy.parts.length-1,q;i>=0;i--){q=toy.parts[i];q.x+=q.vx*f;q.y+=q.vy*f;q.vy+=.42*f;
+    if(q.x<0||q.y>toy.h(q.x)+7+rutAt(q.x)){toy.fx.removeChild(q.e);toy.parts.splice(i,1);}
+    else{q.e.setAttribute('cx',q.x.toFixed(1));q.e.setAttribute('cy',q.y.toFixed(1));}}
+}
+function drainParts(){var last=performance.now();(function d(now){stepParts(clamp((now-last)/16.7,.3,3));last=now;if(toy.parts.length&&!toy.busy)requestAnimationFrame(d);})(last);}
 function poseToy(){
-  var s=.4,v=toy.v,xr=toy.x+(v.rear.cx-200)*s,xf=toy.x+(v.front.cx-200)*s,yr=toy.h(xr)+6,yf=toy.h(xf)+6,a=Math.atan2(yf-yr,xf-xr)*57.3;
+  var s=.4,v=toy.v,xr=toy.x+(v.rear.cx-200)*s,xf=toy.x+(v.front.cx-200)*s,yr=toy.h(xr)+6+rutAt(xr)*.9+toy.bob,yf=toy.h(xf)+6+rutAt(xf)*.9+toy.bob,a=Math.atan2(yf-yr,xf-xr)*57.3+toy.shake;
+  toy.xr=xr;toy.xf=xf;toy.yr=yr;toy.yf=yf;
   toy.g.setAttribute('transform','translate('+(xr-v.rear.cx*s).toFixed(1)+' '+(yr-200*s).toFixed(1)+') rotate('+a.toFixed(2)+' '+(v.rear.cx*s)+' '+(200*s)+')');
   spinWheels(v,toy.spin,0);
+}
+/* one animation frame of struggling: slip 0..1 is how much the wheels spin without moving the truck */
+function mudFrame(now,nx,slip,f){
+  var dx=nx-toy.x;toy.x=nx;
+  toy.spin+=dx*4.2+slip*26*f;
+  toy.shake=Math.sin(now/38)*slip*1.3;toy.bob=Math.abs(Math.sin(now/55))*slip*1.6;
+  poseToy();
+  if(dx>-.2){dig(toy.xr,slip,f);dig(toy.xf,slip,f);fling(toy.xr,toy.yr+8,slip,f);fling(toy.xf,toy.yf+8,slip*.7,f);}
+  stepParts(f);drawMud();
 }
 function runToy(){
   if(toy.busy)return;
@@ -686,22 +723,28 @@ function runToy(){
     :!ok[1]?'One wheel spun, the other three watched. Lock the diffs so every wheel has to work.'
     :!ok[2]?'Dug four neat holes. Hard tyres cut into soft ground. Let some air out, 18 psi or less.'
     :(f.get('tyres')==='at'?'So close. The all-terrains packed solid with mud near the top. Fit the mud tyres.':'Road tyres, in this? The tread filled with mud in a metre. Fit the mud tyres.');
-  var x0=150,target=win?850:x0+(300+n*130),T=win?2600:1500+n*450,t0=performance.now();
+  var x0=150,target=win?850:x0+(300+n*130),T=win?4400:2000+n*600,t0=performance.now(),last=t0,i;
+  for(i=0;i<=250;i++)toy.rut[i]*=.45;
   toy.busy=true;msg.textContent=win?'Low range, locked, aired down, mud tyres...':'Sending it...';
-  if(RM){toy.x=win?target:x0;poseToy();msg.textContent=win?'Made it. The hill is furious.':fail;toy.busy=false;return;}
+  if(RM){toy.x=win?target:x0;poseToy();drawMud();msg.textContent=win?'Made it. The hill is furious.':fail;toy.busy=false;return;}
+  function step(now){var k=clamp((now-last)/16.7,.3,3);last=now;return k;}
   (function climb(now){
-    var p=clamp((now-t0)/T,0,1),e=win?ss(p):1-Math.pow(1-p,2.2);
-    toy.x=x0+(target-x0)*e;toy.spin+=win?9:9+p*22;poseToy();
+    var p=clamp((now-t0)/T,0,1),k=step(now),e,slip,w;
+    if(win){w=Math.sin(p*Math.PI*2*7);e=ss(p)+.019*w*Math.sin(p*Math.PI);slip=.3+.3*Math.sin(p*Math.PI)*(1-Math.cos(p*Math.PI*2*7))*.5+.12;}
+    else{e=1-Math.pow(1-p,2.2)+.016*Math.sin(p*Math.PI*2*5)*p*(1-p)*4;slip=clamp(.22+p*.8,0,1);}
+    mudFrame(now,x0+(target-x0)*e,slip,k);
     if(p<1)return requestAnimationFrame(climb);
-    if(win){msg.textContent='Made it. The hill is furious.';toy.cloth.setAttribute('fill','#ffd166');toy.busy=false;toy.done=true;return;}
+    if(win){toy.shake=0;toy.bob=0;poseToy();msg.textContent='Made it. The hill is furious.';toy.cloth.setAttribute('fill','#ffd166');toy.busy=false;toy.done=true;drainParts();return;}
     var t1=performance.now();
     (function spinOut(now){
-      var p=clamp((now-t1)/800,0,1);toy.spin+=30;toy.x=target+Math.sin(now/40)*1.5;poseToy();
+      var p=clamp((now-t1)/1500,0,1);
+      mudFrame(now,target+Math.sin(now/40)*1.5-p*6,1,step(now));
       if(p<1)return requestAnimationFrame(spinOut);
-      msg.textContent=fail;var t2=performance.now();
+      msg.textContent=fail;var t2=performance.now(),xs=toy.x;
       (function slide(now){
-        var p=clamp((now-t2)/1100,0,1);toy.x=target+(x0-target)*p*p;toy.spin-=6;poseToy();
-        if(p<1)return requestAnimationFrame(slide);toy.busy=false;
+        var p=clamp((now-t2)/1300,0,1),k=step(now),nx=xs+(x0-xs)*p*p;
+        toy.spin-=6*k;toy.shake=Math.sin(now/60)*(1-p)*.8;toy.bob=0;toy.x=nx;poseToy();stepParts(k);
+        if(p<1)return requestAnimationFrame(slide);toy.shake=0;poseToy();toy.busy=false;drainParts();
       })(t2);
     })(t1);
   })(t0);
