@@ -1,6 +1,6 @@
 # rocketsalad.net
 
-One-page teaser for Impassable, the off-road 4x4 game by the studio Rocket Salad. Live at https://rocketsalad.net.
+One-page teaser for Impassable, the off-road 4x4 game by the studio Rocket Salad. Live at https://rocketsalad.net/impassable; the root 302-redirects there until the studio gets its own home page.
 
 ## Layout
 
@@ -8,7 +8,7 @@ One-page teaser for Impassable, the off-road 4x4 game by the studio Rocket Salad
 - `gen_assets.py` — generates every SVG in `assets/` (vehicles, props, icons). Edit the script, not the SVGs. `assets/vehicle-fallback.svg` is the one hand-written file.
 - `build.py` — inlines `assets/*.svg` into the template and writes `dist/index.html`.
 - `src/og.png` — social share image (`node notes/og.cjs` re-renders it from a local server on port 8791).
-- `worker/index.js` — Cloudflare Worker `rocketsalad-website`; serves the R2 bucket of the same name, redirects `www` to the apex.
+- `worker/index.js` — Cloudflare Worker `rocketsalad-website`; serves the R2 bucket of the same name, redirects `www` to the apex and `/` to `/impassable`. Deployed through the Cloudflare API (script upload), not by `publish.sh`.
 - `notes/` — copy options and the QA scripts (`qa.cjs` screenshots, `contrast.py` text contrast, `ascii.py` rough layout dump).
 
 ## Build and publish
